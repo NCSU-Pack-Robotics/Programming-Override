@@ -1,12 +1,5 @@
 #include "ButtonMappings.hpp"
 
-#include <commands/instant/StartIntakeEnd.hpp>
-#include <commands/instant/StopIntakeEnd.hpp>
-#include <commands/instant/StartIntakeFull.hpp>
-#include <commands/instant/StopIntakeFull.hpp>
-#include <commands/instant/StartColorSorting.hpp>
-#include <commands/instant/StopColorSorting.hpp>
-#include <commands/instant/ToggleLift.hpp>
 
 // Definition of BINDS
 #if THINK

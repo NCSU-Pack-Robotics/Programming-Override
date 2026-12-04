@@ -1,33 +1,26 @@
 #include "main.h"
 #include "apix.h"
 
-#include <fcntl.h>
-#include <ports.hpp>
 #include <thread>
 #include <stdfloat>
-#include <subsystems/Intakes.hpp>
-#include <subsystems/Lift.hpp>
 
 #include "architecture/AutonomousControlScheduler.hpp"
 #include "architecture/DriverControlScheduler.hpp"
 #include "subsystems/Drivetrain.hpp"
-
+#include "subsystems/Lift.hpp"
 #include "SerialHandler.hpp"
 #include "comms/BrainComm.hpp"
 #include "packets/OpticalPacket.hpp"
 
 // Create all subsystems:
-Drivetrain& drivetrain = AbstractSubsystem::get_instance<Drivetrain>();
-IntakeBottom& intake_bottom = AbstractSubsystem::get_instance<IntakeBottom>();
-IntakeTop& intake_top = AbstractSubsystem::get_instance<IntakeTop>();
-IntakeEnd& intake_end = AbstractSubsystem::get_instance<IntakeEnd>();
-Lift& lift = AbstractSubsystem::get_instance<Lift>();
+Drivetrain& drivetrain      = AbstractSubsystem::get_instance<Drivetrain>();
+Lift& lift                  = AbstractSubsystem::get_instance<Lift>();
 
 // Add subsystems to vector for iteration
-std::vector<AbstractSubsystem*> subsystems = { &drivetrain, &intake_bottom, &intake_top, &intake_end, &lift };
+std::vector<AbstractSubsystem*> subsystems = { &drivetrain };
 
 /** Global serial handler instance used to communicate with auxiliary devices. */
-static SerialHandler serial_handler{std::make_unique<BrainComm>()};
+// SerialHandler serial_handler{std::make_unique<BrainComm>()};
 
 /**
  * Runs initialization code. This occurs as soon as the program is started.
@@ -121,15 +114,26 @@ void autonomous() {
 void opcontrol() {
     // Initialize the driver control scheduler
     DriverControlScheduler driver_scheduler{};
+
     driver_scheduler.initialize();
 
     while (true) {
         driver_scheduler.run();
 
+        // serial_handler.get_packet_data<OpticalPacket>();
+        // printf("t\n");
+
         // Run periodic for all subsystems
         for (AbstractSubsystem* subsystem : subsystems) {
             subsystem->periodic();
         }
+
+        // auto pose = drivetrain.get_pose();
+        // pros::screen::print(pros::E_TEXT_LARGE, 1, "Pos X: %lf", pose.x());
+        // pros::screen::print(pros::E_TEXT_LARGE, 3, "Pos Y: %lf", pose.y());
+        // pros::screen::print(pros::E_TEXT_LARGE, 5, "Heading: %lf", pose.heading);
+        // pros::screen::print(pros::E_TEXT_LARGE, 7, "L Rot: %d", drivetrain.left_rotation_sensor.get_position());
+        // pros::screen::print(pros::E_TEXT_LARGE, 9, "R Rot: %d;", drivetrain.right_rotation_sensor.get_position());
 
         // Delay the loop to prevent the CPU from being overwhelmed
         pros::delay(5);

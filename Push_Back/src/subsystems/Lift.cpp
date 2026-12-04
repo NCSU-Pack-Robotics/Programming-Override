@@ -8,7 +8,7 @@ void Lift::initialize()
 void Lift::toggle()
 {
     enabled = !enabled;
-    lift_piston.set_value(enabled);
+    // lift_piston.set_value(enabled);
 }
 
 void Lift::periodic()
