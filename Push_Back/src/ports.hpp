@@ -76,9 +76,9 @@ namespace Ports {
     inline constexpr std::uint8_t CLAW_PISTON_PORT = 'H';
 
     // /** Port for sending data to the auxiliary device. */
-    // inline constexpr std::uint8_t AUX_TX_PORT = 4;
+    inline constexpr std::uint8_t AUX_TX_PORT = 999;
     // /** Port for receiving data from the auxiliary device. */
-    // inline constexpr std::uint8_t AUX_RX_PORT = 5;
+    inline constexpr std::uint8_t AUX_RX_PORT = 999;
 
     #endif
 }

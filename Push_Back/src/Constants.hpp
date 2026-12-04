@@ -26,7 +26,7 @@ namespace Constants {
          *     • Measured between outer omni rollers
          *     • Measured in inches
         */
-        constexpr double TRACKING_DIAMETER = 2.7250;
+        constexpr double TRACKING_DIAMETER = 7.0;
 
         /** Ratio of tracking wheel upper gear to lower wheel gear */
         constexpr double TRACKING_RATIO = 1.0;
@@ -36,7 +36,7 @@ namespace Constants {
          *     • Measured between the centers of the outer wheels
          *     • Measured in inches
         */
-        constexpr double ROBOT_DIAMETER = 7.6;
+        constexpr double ROBOT_DIAMETER = 12.5;
 
         /**
          * Half the distance between the centers of each tracking wheel

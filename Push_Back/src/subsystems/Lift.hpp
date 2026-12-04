@@ -9,7 +9,7 @@ class Lift : public AbstractSubsystem
     friend class AbstractSystem;
 
     bool enabled;
-    pros::adi::DigitalOut lift_piston = pros::adi::DigitalOut(Ports::LIFT_PISTON_PORT);
+    // pros::adi::DigitalOut lift_piston = pros::adi::DigitalOut(Ports::LIFT_PISTON_PORT);
 
 public:
     void periodic() override;
