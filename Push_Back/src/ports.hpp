@@ -42,41 +42,43 @@ namespace Ports {
 
     #elif DO
 
-    /** Port of the left first front motor */
-    inline constexpr std::int8_t LEFT_FRONT1_MOTOR_PORT = 17; // 1 is the wheel farther from the center, 2 is closer
+    inline constexpr std::int8_t LEFT_FRONT1_MOTOR_PORT = 1;
     /** Port of the left second front motor */
-    inline constexpr std::int8_t LEFT_FRONT2_MOTOR_PORT = -14;
+    inline constexpr std::int8_t LEFT_FRONT2_MOTOR_PORT = -2;
     /** Port of the left second back motor */
-    inline constexpr std::int8_t LEFT_BACK2_MOTOR_PORT = 16;
+    inline constexpr std::int8_t LEFT_BACK2_MOTOR_PORT = -7;
     /** Port of the left first back motor */
-    inline constexpr std::int8_t LEFT_BACK1_MOTOR_PORT = -15;
+    inline constexpr std::int8_t LEFT_BACK1_MOTOR_PORT = 8;
 
     /** Port of the right first front motor */
-    inline constexpr std::int8_t RIGHT_FRONT1_MOTOR_PORT = -18;
+    inline constexpr std::int8_t RIGHT_FRONT1_MOTOR_PORT = -3;
     /** Port of the right second front motor */
-    inline constexpr std::int8_t RIGHT_FRONT2_MOTOR_PORT = 8;
+    inline constexpr std::int8_t RIGHT_FRONT2_MOTOR_PORT = 4;
     /** Port of the right second back motor */
-    inline constexpr std::int8_t RIGHT_BACK2_MOTOR_PORT = -13;
+    inline constexpr std::int8_t RIGHT_BACK2_MOTOR_PORT = 9;
     /** Port of the right first back motor */
-    inline constexpr std::int8_t RIGHT_BACK1_MOTOR_PORT = -5;
+    inline constexpr std::int8_t RIGHT_BACK1_MOTOR_PORT = -10;
 
-    inline constexpr std::int8_t LEFT_ROTATION_SENSOR_PORT = 12;
-    inline constexpr std::int8_t RIGHT_ROTATION_SENSOR_PORT = 10;
+    inline constexpr std::int8_t LEFT_ROTATION_SENSOR_PORT = 6;
+    inline constexpr std::int8_t RIGHT_ROTATION_SENSOR_PORT = 5;
 
 
-    /** Port of the bottom intake motor */
-    inline constexpr std::int8_t INTAKE_BOTTOM_MOTOR_PORT = 16;
-    /** Port of the top intake motor */
-    inline constexpr std::int8_t INTAKE_TOP_MOTOR_PORT = 10;
-    /** Port of the end intake motor */
-    inline constexpr std::int8_t INTAKE_END_MOTOR_PORT = 9;
+    inline constexpr std::int8_t LIFT_MOTOR_PORT_A = 19;
+    inline constexpr std::int8_t LIFT_MOTOR_PORT_B = -16;
+    inline constexpr std::int8_t LIFT_ROT_SENS_PORT = 15;
 
-    inline constexpr std::uint8_t LIFT_PISTON_PORT = 'B';
+    inline constexpr std::int8_t INTAKE_MOTOR_PORT = 17;
 
-    /** Port for sending data to the auxiliary device. */
-    inline constexpr std::uint8_t AUX_TX_PORT = 4;
-    /** Port for receiving data from the auxiliary device. */
-    inline constexpr std::uint8_t AUX_RX_PORT = 5;
+    inline constexpr std::int8_t CONVEYOR_MOTOR_PORT = -18;
+
+    inline constexpr std::int8_t CLAW_MOTOR_PORT = 20;
+
+    inline constexpr std::uint8_t CLAW_PISTON_PORT = 'H';
+
+    // /** Port for sending data to the auxiliary device. */
+    // inline constexpr std::uint8_t AUX_TX_PORT = 4;
+    // /** Port for receiving data from the auxiliary device. */
+    // inline constexpr std::uint8_t AUX_RX_PORT = 5;
 
     #endif
 }
