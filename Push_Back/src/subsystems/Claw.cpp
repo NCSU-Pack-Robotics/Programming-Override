@@ -2,7 +2,8 @@
 
 void Claw::initialize()
 {
-
+    claw_motor.set_brake_mode(pros::motor_brake_mode_e_t::E_MOTOR_BRAKE_HOLD);
+    claw_motor.set_encoder_units(pros::motor_encoder_units_e_t::E_MOTOR_ENCODER_DEGREES);
 }
 
 void Claw::toggle()
@@ -16,11 +17,16 @@ void Claw::set_claw_pos(ClawPos new_pos)
     cur_pos = new_pos;
 }
 
+Claw::ClawPos Claw::get_current_pos(){
+    return cur_pos;
+}
+
 void Claw::periodic()
 {
-    //TODO: There may need to be a correction factor based on the arms current angle.
+    //Calculates the new velocity for the claw.
     double new_vel = claw_PID.calculate(static_cast<double>(cur_pos) - claw_motor.get_position()/gear_ratio);
-    if (std::fabs(new_vel) > 10)
+    //Move the claw, unless the velocity is low enough then stop the claw.
+    if (std::fabs(new_vel) > 1)
     {
         claw_motor.move_velocity(new_vel);
     } 
@@ -28,6 +34,7 @@ void Claw::periodic()
     {
         claw_motor.brake();
     }
+    pros::screen::print(pros::E_TEXT_MEDIUM, 1, "target: %f", static_cast<double>(cur_pos));
 }
 
 void Claw::disabled_periodic()

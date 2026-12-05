@@ -3,6 +3,7 @@
 #include <algorithm>
 #include <unordered_map>
 #include "architecture/commands/Command.hpp"
+#include "commands/instant/CycleClaw.hpp"
 
 // Magic hash number
 #define GOLDEN_RATIO 0x9e3779b1
