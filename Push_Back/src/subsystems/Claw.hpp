@@ -27,7 +27,7 @@ public:
 
     void shutdown() override;
 private:
-    pros::adi::DigitalOut claw_piston = pros::adi::DigitalOut(Ports::LIFT_PISTON_PORT);
+    pros::adi::DigitalOut claw_piston = pros::adi::DigitalOut(1);
     pros::Motor claw_motor = pros::Motor(1/*Fill With Proper Port When Ready.*/);
 
     ClawPos cur_pos = DOWN;
