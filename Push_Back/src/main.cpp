@@ -8,16 +8,19 @@
 #include "architecture/DriverControlScheduler.hpp"
 #include "subsystems/Drivetrain.hpp"
 #include "subsystems/Lift.hpp"
+#include "subsystems/Conveyor.hpp"
+#include "subsystems/Intake.hpp"
 #include "SerialHandler.hpp"
 #include "comms/BrainComm.hpp"
 #include "packets/OpticalPacket.hpp"
 
 // Create all subsystems:
 Drivetrain& drivetrain      = AbstractSubsystem::get_instance<Drivetrain>();
-Lift& lift                  = AbstractSubsystem::get_instance<Lift>();
+Intake& intake              = AbstractSubsystem::get_instance<Intake>();
+Conveyor& conveyor          = AbstractSubsystem::get_instance<Conveyor>();
 
 // Add subsystems to vector for iteration
-std::vector<AbstractSubsystem*> subsystems = { &drivetrain };
+std::vector<AbstractSubsystem*> subsystems = { &drivetrain, &intake, &conveyor };
 
 /** Global serial handler instance used to communicate with auxiliary devices. */
 // SerialHandler serial_handler{std::make_unique<BrainComm>()};
