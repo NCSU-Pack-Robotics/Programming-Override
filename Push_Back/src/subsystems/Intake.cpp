@@ -21,12 +21,11 @@ void Intake::periodic() {
 
     switch (drive_type) {
     case Constants::DriveType::POWER: {
-            printf("Setting power: %d\n", lift_power);
-            intake_motor->move(lift_power);
+            intake_motor->move(intake_power);
             break;
     }
     case Constants::DriveType::VOLTAGE: {
-            intake_motor->move_voltage(lift_voltage);
+            intake_motor->move_voltage(intake_voltage);
             break;
     }
     }
@@ -41,13 +40,13 @@ void Intake::shutdown() {
 }
 
 void Intake::set_voltage(int32_t voltage) {
-    lift_voltage = std::clamp(voltage, INT32_C(-12000), INT32_C(12000));
+    intake_voltage = std::clamp(voltage, INT32_C(-12000), INT32_C(12000));
 
     drive_type = Constants::DriveType::VOLTAGE;
 }
 
 void Intake::set_drive_power(int32_t power) {
-    lift_power = std::clamp(power, INT32_C(-127), INT32_C(127));
+    intake_power = std::clamp(power, INT32_C(-127), INT32_C(127));
 
     drive_type = Constants::DriveType::POWER;
 }
@@ -63,8 +62,8 @@ bool Intake::set_braking(const bool braking) {
 
 void Intake::brake_now() {
     intake_motor->set_brake_mode(pros::E_MOTOR_BRAKE_BRAKE);
-    lift_voltage = 0;
-    lift_power = 0;
+    intake_voltage = 0;
+    intake_power = 0;
     intake_motor->brake();
 }
 
