@@ -93,15 +93,15 @@ namespace Constants {
     }
 
     /**
-     * Namespace for PID containing constants used to the position of the LadyBrown (LB).
+     * Namespace for PID containing constants used to the position of the Claw (LB).
      */
-    namespace PID::LadyBrown::Position {
+    namespace PID::Claw::Position {
         /** PID Proportional coefficient for position calculations */
-        constexpr double Kp = 3.5;
+        constexpr double Kp = 2.0;
         /** PID Derivative coefficient for position calculations */
         constexpr double Kd = 0.0;
         /** PID Integral coefficient for position calculations */
-        constexpr double Ki = 0;
+        constexpr double Ki = 0.0;
     }
   
     /**

@@ -5,21 +5,25 @@
 #include <adi.hpp>
 #include <ports.hpp>
 #include <architecture/AbstractSubsystem.hpp>
+#include "Config.hpp"
 
+/** A subsystem for the claw. The claw has a piston to open/close and can also rotate using a motor. It holds the game pieces. */
 class Claw : public AbstractSubsystem
 {
     friend class AbstractSystem;
 public:
     enum ClawPos { //TODO: tune values.
-        DOWN = 0,
-        LEVEL = 90,
-        UP = 180
-    };
-    static constexpr std::array<ClawPos, 3> ClawPosList = {
         DOWN,
         LEVEL,
         UP
     };
+
+    static constexpr std::array<double, 3> ClawPosList = {
+        0.0,
+        90.0,
+        180.0,
+    };
+
     void periodic() override;
 
     void initialize() override;
@@ -51,7 +55,7 @@ private:
     ClawPos cur_pos = DOWN;
     bool is_open = false;
 
-    PID claw_PID = PID(2, 0, 0); //TODO: Tune.
+    PID claw_PID{Constants::PID::Claw::Position::Kp, Constants::PID::Claw::Position::Ki, Constants::PID::Claw::Position::Kd}; //TODO: Tune.
 
     const double gear_ratio = 3.0; //TODO: move to constants file if needed.
 };

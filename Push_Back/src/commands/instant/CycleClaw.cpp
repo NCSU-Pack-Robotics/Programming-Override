@@ -1,17 +1,11 @@
 #include "CycleClaw.hpp"
 
-CycleClaw::CycleClaw() {}
+#include "subsystems/Claw.hpp"
 
 void CycleClaw::execute() {
-    // Steps the claw one postion forward.
+    Claw& claw = AbstractSubsystem::get_instance<Claw>();
+
+    // Steps the claw one position forward.
     Claw::ClawPos cur_pos = claw.get_current_pos();
-    uint8_t index = 0;
-    for (int i = 0; i < Claw::ClawPosList.size(); i += 1){
-        if (cur_pos == Claw::ClawPosList[i]){
-            index = i;
-            break;
-        }
-    }
-    index = (index+1)%Claw::ClawPosList.size();
-    claw.set_claw_pos(Claw::ClawPosList[index]);
+    claw.set_claw_pos(static_cast<Claw::ClawPos>((cur_pos + 1) % Claw::ClawPosList.size()));
 }
