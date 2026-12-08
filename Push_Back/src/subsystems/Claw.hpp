@@ -12,16 +12,16 @@ class Claw : public AbstractSubsystem
 {
     friend class AbstractSystem;
 public:
-    enum ClawPos { //TODO: tune values.
-        DOWN,
-        LEVEL,
-        UP
+    enum ClawPos {
+        NORMAL,
+        LOAD,
+        FLIP
     };
 
     static constexpr std::array<double, 3> ClawPosList = {
-        0.0,
-        90.0,
-        180.0,
+        -5.3,
+        -75.0,
+        -175,
     };
 
     void periodic() override;
@@ -52,7 +52,7 @@ private:
     pros::adi::DigitalOut claw_piston = pros::adi::DigitalOut(Ports::CLAW_PISTON_PORT);
     pros::Motor claw_motor = pros::Motor(Ports::CLAW_MOTOR_PORT);
 
-    ClawPos cur_pos = DOWN;
+    ClawPos cur_pos = NORMAL;
     bool is_open = false;
 
     PID claw_PID{Constants::PID::Claw::Position::Kp, Constants::PID::Claw::Position::Ki, Constants::PID::Claw::Position::Kd}; //TODO: Tune.

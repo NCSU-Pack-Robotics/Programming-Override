@@ -26,16 +26,15 @@ void Claw::periodic()
 {
     //Calculates the new velocity for the claw.
     double new_vel = claw_PID.calculate(ClawPosList[cur_pos] - claw_motor.get_position()/gear_ratio);
-    //Move the claw, unless the velocity is low enough then stop the claw.
+    // Move the claw, unless the velocity is low enough then stop the claw.
     if (std::fabs(new_vel) > 1)
     {
         claw_motor.move_velocity(new_vel);
-    } 
-    else if (std::fabs(claw_motor.get_actual_velocity()) > 1) 
+    }
+    else if (std::fabs(claw_motor.get_actual_velocity()) > 1)
     {
         claw_motor.brake();
     }
-    pros::screen::print(pros::E_TEXT_MEDIUM, 1, "target: %f", ClawPosList[cur_pos]);
 }
 
 void Claw::disabled_periodic()
