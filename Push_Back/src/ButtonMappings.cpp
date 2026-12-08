@@ -1,8 +1,12 @@
 #include "ButtonMappings.hpp"
 
+#include "commands/instant/LiftAccelerate.hpp"
 #include "commands/instant/StartIntakingIn.hpp"
 #include "commands/instant/StartIntakingOut.hpp"
+#include "commands/instant/StartLiftingDown.hpp"
+#include "commands/instant/StartLiftingUp.hpp"
 #include "commands/instant/StopIntaking.hpp"
+#include "commands/instant/StopLifting.hpp"
 
 
 // Definition of BINDS
@@ -27,8 +31,8 @@ std::unordered_map<pros::controller_digital_e_t, std::array<std::optional<std::f
 std::unordered_map<pros::controller_digital_e_t, std::array<std::optional<std::function<std::unique_ptr<Command>()>>, 3>> BINDS {
          {pros::E_CONTROLLER_DIGITAL_L1, {[]{ return std::make_unique<StartIntakingIn>(); }, std::nullopt, []{ return std::make_unique<StopIntaking>(); }}},
          {pros::E_CONTROLLER_DIGITAL_L2, {[]{ return std::make_unique<StartIntakingOut>(); }, std::nullopt, []{ return std::make_unique<StopIntaking>(); }}},
-         {pros::E_CONTROLLER_DIGITAL_R1, {std::nullopt, std::nullopt, std::nullopt}},
-         {pros::E_CONTROLLER_DIGITAL_R2, {std::nullopt, std::nullopt, std::nullopt}},
+         {pros::E_CONTROLLER_DIGITAL_R1, {[]{ return std::make_unique<StartLiftingUp>(); }, []{ return std::make_unique<LiftAccelerate>(); }, []{ return std::make_unique<StopLifting>(); }}},
+         {pros::E_CONTROLLER_DIGITAL_R2, {[]{ return std::make_unique<StartLiftingDown>(); }, []{ return std::make_unique<LiftAccelerate>(); }, []{ return std::make_unique<StopLifting>(); }}},
          {pros::E_CONTROLLER_DIGITAL_UP, {std::nullopt, std::nullopt, std::nullopt}},
          {pros::E_CONTROLLER_DIGITAL_DOWN, {std::nullopt, std::nullopt, std::nullopt}},
          {pros::E_CONTROLLER_DIGITAL_LEFT, {std::nullopt, std::nullopt, std::nullopt}},

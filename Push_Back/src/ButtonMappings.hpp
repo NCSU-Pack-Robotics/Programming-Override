@@ -7,6 +7,7 @@
 // Magic hash number
 #define GOLDEN_RATIO 0x9e3779b1
 
+// Unused, reevaluate if this code works if button combos are ever needed
 struct ButtonCombo {
     std::vector<pros::controller_digital_e_t> buttons;
 
@@ -38,3 +39,25 @@ struct std::hash<ButtonCombo> {
 // If you need to map a ButtonCombo to multiple commands, use an inline parallel or chain command.
 extern std::unordered_map<pros::controller_digital_e_t,
                           std::array<std::optional<std::function<std::unique_ptr<Command>()>>, 3>> BINDS;
+
+// class GarretShiftIn : public InstantCommand {
+// public:
+//
+//     GarretShiftIn() = default;
+//
+//     void execute() override {
+//         BINDS[pros::E_CONTROLLER_DIGITAL_R1] = {std::nullopt, [] { return std::make_unique<StartLiftingDown>(); }, [] { return std::make_unique<StopLifting>(); }};
+//         BINDS[pros::E_CONTROLLER_DIGITAL_R2] = {std::nullopt, [] { return std::make_unique<StartIntakingOut>(); }, [] { return std::make_unique<StopIntaking>(); }};
+//     }
+// };
+//
+// class GarretShiftOut : public InstantCommand {
+// public:
+//
+//     GarretShiftOut() = default;
+//
+//     void execute() override {
+//         BINDS[pros::E_CONTROLLER_DIGITAL_R1] = {std::nullopt, [] { return std::make_unique<StartLiftingUp>(); }, [] { return std::make_unique<StopLifting>(); }};
+//         BINDS[pros::E_CONTROLLER_DIGITAL_R2] = {std::nullopt, [] { return std::make_unique<StartIntakingIn>(); }, [] { return std::make_unique<StopIntaking>(); }};
+//     }
+// };
