@@ -42,22 +42,22 @@ namespace Ports {
 
     #elif DO
 
-    inline constexpr std::int8_t LEFT_FRONT1_MOTOR_PORT = 1;
+    inline constexpr std::int8_t LEFT_FRONT1_MOTOR_PORT = 3;
     /** Port of the left second front motor */
-    inline constexpr std::int8_t LEFT_FRONT2_MOTOR_PORT = -2;
+    inline constexpr std::int8_t LEFT_FRONT2_MOTOR_PORT = -4;
     /** Port of the left second back motor */
-    inline constexpr std::int8_t LEFT_BACK2_MOTOR_PORT = -7;
+    inline constexpr std::int8_t LEFT_BACK2_MOTOR_PORT = -9;
     /** Port of the left first back motor */
-    inline constexpr std::int8_t LEFT_BACK1_MOTOR_PORT = 8;
+    inline constexpr std::int8_t LEFT_BACK1_MOTOR_PORT = 10;
 
     /** Port of the right first front motor */
-    inline constexpr std::int8_t RIGHT_FRONT1_MOTOR_PORT = -3;
+    inline constexpr std::int8_t RIGHT_FRONT1_MOTOR_PORT = -1;
     /** Port of the right second front motor */
-    inline constexpr std::int8_t RIGHT_FRONT2_MOTOR_PORT = 4;
+    inline constexpr std::int8_t RIGHT_FRONT2_MOTOR_PORT = 2;
     /** Port of the right second back motor */
-    inline constexpr std::int8_t RIGHT_BACK2_MOTOR_PORT = 9;
+    inline constexpr std::int8_t RIGHT_BACK2_MOTOR_PORT = 7;
     /** Port of the right first back motor */
-    inline constexpr std::int8_t RIGHT_BACK1_MOTOR_PORT = -10;
+    inline constexpr std::int8_t RIGHT_BACK1_MOTOR_PORT = -8;
 
     inline constexpr std::int8_t LEFT_ROTATION_SENSOR_PORT = 6;
     inline constexpr std::int8_t RIGHT_ROTATION_SENSOR_PORT = 5;

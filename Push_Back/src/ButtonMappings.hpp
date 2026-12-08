@@ -4,6 +4,13 @@
 #include <unordered_map>
 #include "architecture/commands/Command.hpp"
 #include "commands/instant/CycleClaw.hpp"
+#include "commands/instant/StartIntakingIn.hpp"
+#include "commands/instant/StartIntakingOut.hpp"
+#include "commands/instant/StartLiftingDown.hpp"
+#include "commands/instant/StartLiftingUp.hpp"
+#include "commands/instant/StopIntaking.hpp"
+#include "commands/instant/StopLifting.hpp"
+#include "commands/instant/ToggleClaw.hpp"
 
 // Magic hash number
 #define GOLDEN_RATIO 0x9e3779b1
@@ -41,24 +48,26 @@ struct std::hash<ButtonCombo> {
 extern std::unordered_map<pros::controller_digital_e_t,
                           std::array<std::optional<std::function<std::unique_ptr<Command>()>>, 3>> BINDS;
 
-// class GarretShiftIn : public InstantCommand {
-// public:
-//
-//     GarretShiftIn() = default;
-//
-//     void execute() override {
-//         BINDS[pros::E_CONTROLLER_DIGITAL_R1] = {std::nullopt, [] { return std::make_unique<StartLiftingDown>(); }, [] { return std::make_unique<StopLifting>(); }};
-//         BINDS[pros::E_CONTROLLER_DIGITAL_R2] = {std::nullopt, [] { return std::make_unique<StartIntakingOut>(); }, [] { return std::make_unique<StopIntaking>(); }};
-//     }
-// };
-//
-// class GarretShiftOut : public InstantCommand {
-// public:
-//
-//     GarretShiftOut() = default;
-//
-//     void execute() override {
-//         BINDS[pros::E_CONTROLLER_DIGITAL_R1] = {std::nullopt, [] { return std::make_unique<StartLiftingUp>(); }, [] { return std::make_unique<StopLifting>(); }};
-//         BINDS[pros::E_CONTROLLER_DIGITAL_R2] = {std::nullopt, [] { return std::make_unique<StartIntakingIn>(); }, [] { return std::make_unique<StopIntaking>(); }};
-//     }
-// };
+class GarretShiftIn : public InstantCommand {
+public:
+
+    GarretShiftIn() = default;
+
+    void execute() override {
+        BINDS[pros::E_CONTROLLER_DIGITAL_R1] = {[]{ return std::make_unique<StartIntakingOut>(); }, std::nullopt, [] { return std::make_unique<StopIntaking>(); }};
+        BINDS[pros::E_CONTROLLER_DIGITAL_R2] = {[] { return std::make_unique<StartIntakingIn>(); }, std::nullopt, [] { return std::make_unique<StopIntaking>(); }};
+        BINDS[pros::E_CONTROLLER_DIGITAL_L1] = {[] { return std::make_unique<CycleClaw>(); }, std::nullopt, std::nullopt};
+    }
+};
+
+class GarretShiftOut : public InstantCommand {
+public:
+
+    GarretShiftOut() = default;
+
+    void execute() override {
+        BINDS[pros::E_CONTROLLER_DIGITAL_R1] = {[]{ return std::make_unique<StartLiftingUp>(); }, std::nullopt, []{ return std::make_unique<StopLifting>(); }};
+        BINDS[pros::E_CONTROLLER_DIGITAL_R2] = {[]{ return std::make_unique<StartLiftingDown>(); }, std::nullopt, []{ return std::make_unique<StopLifting>(); }};
+        BINDS[pros::E_CONTROLLER_DIGITAL_L1] = {[]{ return std::make_unique<ToggleClaw>(); }, std::nullopt, std::nullopt};
+    }
+};

@@ -100,11 +100,11 @@ void autonomous() {
         }
 
         auto pose = drivetrain.get_pose();
-        pros::screen::print(pros::E_TEXT_LARGE, 1, "Pos X: %lf", pose.x());
-        pros::screen::print(pros::E_TEXT_LARGE, 3, "Pos Y: %lf", pose.y());
-        pros::screen::print(pros::E_TEXT_LARGE, 5, "Heading: %lf", pose.heading);
-        pros::screen::print(pros::E_TEXT_LARGE, 7, "L Rot: %d", drivetrain.left_rotation_sensor.get_position());
-        pros::screen::print(pros::E_TEXT_LARGE, 9, "R Rot: %d;", drivetrain.right_rotation_sensor.get_position());
+        // pros::screen::print(pros::E_TEXT_LARGE, 1, "Pos X: %lf", pose.x());
+        // pros::screen::print(pros::E_TEXT_LARGE, 3, "Pos Y: %lf", pose.y());
+        // pros::screen::print(pros::E_TEXT_LARGE, 5, "Heading: %lf", pose.heading);
+        // pros::screen::print(pros::E_TEXT_LARGE, 7, "L Rot: %d", drivetrain.left_rotation_sensor.get_position());
+        // pros::screen::print(pros::E_TEXT_LARGE, 9, "R Rot: %d;", drivetrain.right_rotation_sensor.get_position());
 
 
         // Delay the loop to prevent the CPU from being overwhelmed
@@ -143,11 +143,11 @@ void opcontrol() {
         }
 
         auto pose = drivetrain.get_pose();
-        pros::screen::print(pros::E_TEXT_LARGE, 1, "Pos X: %lf", pose.x());
-        pros::screen::print(pros::E_TEXT_LARGE, 3, "Pos Y: %lf", pose.y());
-        pros::screen::print(pros::E_TEXT_LARGE, 5, "Heading: %lf", pose.heading);
-        pros::screen::print(pros::E_TEXT_LARGE, 7, "L Rot: %d", drivetrain.left_rotation_sensor.get_position());
-        pros::screen::print(pros::E_TEXT_LARGE, 9, "R Rot: %d;", drivetrain.right_rotation_sensor.get_position());
+        // pros::screen::print(pros::E_TEXT_LARGE, 1, "Pos X: %lf", pose.x());
+        // pros::screen::print(pros::E_TEXT_LARGE, 3, "Pos Y: %lf", pose.y());
+        // pros::screen::print(pros::E_TEXT_LARGE, 5, "Heading: %lf", pose.heading);
+        // pros::screen::print(pros::E_TEXT_LARGE, 7, "L Rot: %d", drivetrain.left_rotation_sensor.get_position());
+        // pros::screen::print(pros::E_TEXT_LARGE, 9, "R Rot: %d;", drivetrain.right_rotation_sensor.get_position());
 
         // Delay the loop to prevent the CPU from being overwhelmed
         pros::delay(5);
