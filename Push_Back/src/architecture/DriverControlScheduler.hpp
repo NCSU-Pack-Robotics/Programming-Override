@@ -2,6 +2,7 @@
 
 #include "architecture/commands/ParallelCommand.hpp"
 #include "subsystems/Drivetrain.hpp"
+#include "subsystems/Lift.hpp"
 
 /** A subclass of ParallelCommand. It is used during the opcontrol driving portion of the event.
  * Handles all controller input.
@@ -30,7 +31,11 @@ private:
 
     /** A reference to the Drivetrain */
     Drivetrain& drivetrain = AbstractSubsystem::get_instance<Drivetrain>();
+    Lift& lift = AbstractSubsystem::get_instance<Lift>();
 
     /** A map of the controller state, which is updated each tick */
     std::unordered_map<pros::controller_digital_e_t, bool> controller_state;
+
+    static int32_t scale_power(const int32_t power, double scaling_factor);
+    int32_t scale_power_for_lift_height(const int32_t power);
 };
