@@ -9,17 +9,21 @@
 #include "subsystems/Drivetrain.hpp"
 #include "subsystems/Lift.hpp"
 #include "subsystems/Claw.hpp"
+#include "subsystems/Conveyor.hpp"
+#include "subsystems/Intake.hpp"
 #include "SerialHandler.hpp"
 #include "comms/BrainComm.hpp"
 #include "packets/OpticalPacket.hpp"
 
 // Create all subsystems:
 Drivetrain& drivetrain      = AbstractSubsystem::get_instance<Drivetrain>();
+Intake& intake              = AbstractSubsystem::get_instance<Intake>();
 Lift& lift                  = AbstractSubsystem::get_instance<Lift>();
+Conveyor& conveyor          = AbstractSubsystem::get_instance<Conveyor>();
 Claw& claw                  = AbstractSubsystem::get_instance<Claw>();
 
 // Add subsystems to vector for iteration
-std::vector<AbstractSubsystem*> subsystems = { &drivetrain , &claw };
+std::vector<AbstractSubsystem*> subsystems = { &drivetrain, &intake, &conveyor, &lift, &claw };
 
 /** Global serial handler instance used to communicate with auxiliary devices. */
 // SerialHandler serial_handler{std::make_unique<BrainComm>()};
@@ -95,6 +99,14 @@ void autonomous() {
             subsystem->periodic();
         }
 
+        auto pose = drivetrain.get_pose();
+        pros::screen::print(pros::E_TEXT_LARGE, 1, "Pos X: %lf", pose.x());
+        pros::screen::print(pros::E_TEXT_LARGE, 3, "Pos Y: %lf", pose.y());
+        pros::screen::print(pros::E_TEXT_LARGE, 5, "Heading: %lf", pose.heading);
+        pros::screen::print(pros::E_TEXT_LARGE, 7, "L Rot: %d", drivetrain.left_rotation_sensor.get_position());
+        pros::screen::print(pros::E_TEXT_LARGE, 9, "R Rot: %d;", drivetrain.right_rotation_sensor.get_position());
+
+
         // Delay the loop to prevent the CPU from being overwhelmed
         pros::delay(5);
     }
@@ -130,12 +142,12 @@ void opcontrol() {
             subsystem->periodic();
         }
 
-        // auto pose = drivetrain.get_pose();
-        // pros::screen::print(pros::E_TEXT_LARGE, 1, "Pos X: %lf", pose.x());
-        // pros::screen::print(pros::E_TEXT_LARGE, 3, "Pos Y: %lf", pose.y());
-        // pros::screen::print(pros::E_TEXT_LARGE, 5, "Heading: %lf", pose.heading);
-        // pros::screen::print(pros::E_TEXT_LARGE, 7, "L Rot: %d", drivetrain.left_rotation_sensor.get_position());
-        // pros::screen::print(pros::E_TEXT_LARGE, 9, "R Rot: %d;", drivetrain.right_rotation_sensor.get_position());
+        auto pose = drivetrain.get_pose();
+        pros::screen::print(pros::E_TEXT_LARGE, 1, "Pos X: %lf", pose.x());
+        pros::screen::print(pros::E_TEXT_LARGE, 3, "Pos Y: %lf", pose.y());
+        pros::screen::print(pros::E_TEXT_LARGE, 5, "Heading: %lf", pose.heading);
+        pros::screen::print(pros::E_TEXT_LARGE, 7, "L Rot: %d", drivetrain.left_rotation_sensor.get_position());
+        pros::screen::print(pros::E_TEXT_LARGE, 9, "R Rot: %d;", drivetrain.right_rotation_sensor.get_position());
 
         // Delay the loop to prevent the CPU from being overwhelmed
         pros::delay(5);

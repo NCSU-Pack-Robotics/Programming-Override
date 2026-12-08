@@ -13,11 +13,13 @@ namespace Constants {
         namespace MotorSpeeds {
           
             /** Lift speed for the lift moving upwards */
-            constexpr int32_t LIFT_UP = 127;
+            constexpr int32_t LIFT_UP = 500;
             /** Lift speed for the lift moving backwards */
-            constexpr int32_t LIFT_DOWN = -102;
-            /** Lift speed used for resetting, it is slower so that the lift sensor can pick up a reading. */
-            constexpr int32_t LIFT_RESET = 25;
+            constexpr int32_t LIFT_DOWN = -500;
+
+            constexpr int32_t LIFT_ACCEL_UP = 5;
+            constexpr int32_t LIFT_ACCEL_DOWN = -5;
+
 
             constexpr double LIFT_LADYBROWN_SPEED_MULTIPLIER = 0.7;
           

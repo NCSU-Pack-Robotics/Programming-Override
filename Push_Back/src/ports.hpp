@@ -63,9 +63,9 @@ namespace Ports {
     inline constexpr std::int8_t RIGHT_ROTATION_SENSOR_PORT = 5;
 
 
-    inline constexpr std::int8_t LIFT_MOTOR_PORT_A = 19;
-    inline constexpr std::int8_t LIFT_MOTOR_PORT_B = -16;
-    inline constexpr std::int8_t LIFT_ROT_SENS_PORT = 15;
+    inline constexpr std::int8_t LIFT_MOTOR_PORT_A = -19;
+    inline constexpr std::int8_t LIFT_MOTOR_PORT_B = 16;
+    inline constexpr std::int8_t LIFT_ROT_SENS_PORT = -15;
 
     inline constexpr std::int8_t INTAKE_MOTOR_PORT = 17;
 
