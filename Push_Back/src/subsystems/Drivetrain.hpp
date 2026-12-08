@@ -103,7 +103,7 @@ private:
     /** The direction the robot is moving in. 1 for forward, -1 for reverse */
     int direction;
 
-    OdometryArc odometry;
+    OdometryGyro odometry;
 
     /** Power to set motors to from analog sticks. Will be between [-127, 127] */
     int32_t left_drive_power{};
@@ -166,9 +166,8 @@ private:
     /** Smart pointer to the right rotation sensor. */
     pros::Rotation right_rotation_sensor;
 
-    // Gyro:
-    /** Smart pointer to the gyro sensor. */
-    // pros::Imu gyro;
+    /** gyro sensor. */
+    pros::Imu gyro;
 
 protected:
     Drivetrain();

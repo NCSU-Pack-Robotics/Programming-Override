@@ -36,9 +36,9 @@ Drivetrain::Drivetrain() :
                 right_front1.get_encoder_units()),
 
     left_rotation_sensor(Ports::LEFT_ROTATION_SENSOR_PORT),
-    right_rotation_sensor(Ports::RIGHT_ROTATION_SENSOR_PORT)
+    right_rotation_sensor(Ports::RIGHT_ROTATION_SENSOR_PORT),
 
-    // gyro(Ports::GYRO_PORT)
+    gyro(Ports::GYRO_SENS_PORT)
 {
     this->reversing = false;
     this->braking = false;
@@ -58,9 +58,9 @@ void Drivetrain::initialize() {
 
     // TODO: Change when gyro is added
     // Calibrate the gryo
-    // gyro.reset(true);  // Takes about 2 seconds - max 3 seconds
-    // gyro.tare();
-    // gyro.tare_euler();
+    gyro.reset(true);  // Takes about 2 seconds - max 3 seconds
+    gyro.tare();
+    gyro.tare_euler();
 
     reversing = false;
     braking = false;
@@ -68,8 +68,8 @@ void Drivetrain::initialize() {
 
 void Drivetrain::periodic() {
     // Calculate the pose of the robot
-    // const double heading = -this->gyro.get_rotation() * M_PI / 180;
-    this->odometry.calculate(this->get_position());
+    const double heading = -this->gyro.get_rotation() * M_PI / 180;
+    this->odometry.calculate(this->get_position(), heading);
 
     if (braking) {
         brake_now();
@@ -108,8 +108,8 @@ void Drivetrain::disabled_periodic() {
     // Figure out when odom hardware is usable
 
     // In case robot is moved when disabled
-    // const double heading = -this->gyro.get_rotation()  * M_PI / 180;
-    this->odometry.calculate(this->get_position());
+    const double heading = -this->gyro.get_rotation()  * M_PI / 180;
+    this->odometry.calculate(this->get_position(), heading);
 }
 
 void Drivetrain::shutdown() {

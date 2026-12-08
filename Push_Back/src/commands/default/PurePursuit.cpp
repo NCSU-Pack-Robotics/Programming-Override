@@ -19,6 +19,7 @@ std::vector<std::string> read_element(const std::string &input, const std::strin
         // while there are still delimiters in the string
         std::string token = s.substr(0, pos); // processed substring
         output.push_back(token);
+        // printf("Read line %d: %s\n", output.size()-1, output[output.size()-1].c_str());
         s.erase(0, pos + delimiter.length()); // remove the read substring
     }
 
@@ -56,6 +57,7 @@ std::vector<PathPose> get_data(const asset &path) {
 
     // format data from the asset
     const std::string data(reinterpret_cast<char *>(path.buf), path.size);
+    // printf("Full path string: %s\n", data.c_str());
     const std::vector<std::string> data_lines = read_element(data, "\n");
 
     // read the points until 'endData' is read
@@ -63,7 +65,10 @@ std::vector<PathPose> get_data(const asset &path) {
         // parse line
         if (line == "endData" || line == "endData\r") break;
         const std::vector<std::string> point_input = read_element(line, ", ");
-
+        // printf("Point inpuit size: %d\n", point_input.size());
+        // printf("Point input:\n");
+        // for (const auto & s : point_input)
+        //     printf("%s\n", s.c_str());
         // check if the line was read correctly
         if (point_input.size() != 3) {
             fprintf(stderr,
@@ -198,12 +203,12 @@ void PurePursuit::periodic() {
     }
 
     // Set power  TODO: Maybe make this voltage
-    // drivetrain.set_drive_power(static_cast<int>(target_left_vel), static_cast<int>(target_right_vel));
+    drivetrain.set_drive_power(static_cast<int>(target_left_vel), static_cast<int>(target_right_vel));
 
     // Debugging
-    // printf("Curvature: %9f | Velocity: %9f | Motors: %4.0f %4.0f| Pose: %50s | Target X: %9f Y: %9f | Distance: %f\n",
-    //     curvature, target_vel, target_left_vel, target_right_vel, pose.to_string().c_str(),
-    //     lookahead_point.x, lookahead_point.y, pose.distance(path.back()));
+    printf("Curvature: %9f | Velocity: %9f | Motors: %4.0f %4.0f| Pose: %f %f %f | Target X: %9f Y: %9f | Distance: %f\n",
+        curvature, target_vel, target_left_vel, target_right_vel, pose.x(), pose.y(), pose.heading,
+        lookahead_point.x(), lookahead_point.y(), pose.distance(last_point));
 
     // Printing for graph via csv
     // printf("%f, %f, %f, %f\n", pose.x, pose.y, lookahead_point.x, lookahead_point.y);
