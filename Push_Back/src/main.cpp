@@ -8,6 +8,7 @@
 #include "architecture/DriverControlScheduler.hpp"
 #include "subsystems/Drivetrain.hpp"
 #include "subsystems/Lift.hpp"
+#include "subsystems/Claw.hpp"
 #include "subsystems/Conveyor.hpp"
 #include "subsystems/Intake.hpp"
 #include "SerialHandler.hpp"
@@ -19,9 +20,10 @@ Drivetrain& drivetrain      = AbstractSubsystem::get_instance<Drivetrain>();
 Intake& intake              = AbstractSubsystem::get_instance<Intake>();
 Lift& lift                  = AbstractSubsystem::get_instance<Lift>();
 Conveyor& conveyor          = AbstractSubsystem::get_instance<Conveyor>();
+Claw& claw                  = AbstractSubsystem::get_instance<Claw>();
 
 // Add subsystems to vector for iteration
-std::vector<AbstractSubsystem*> subsystems = { &drivetrain, &intake, &conveyor, &lift };
+std::vector<AbstractSubsystem*> subsystems = { &drivetrain, &intake, &conveyor, &lift, &claw };
 
 /** Global serial handler instance used to communicate with auxiliary devices. */
 // SerialHandler serial_handler{std::make_unique<BrainComm>()};
